@@ -95,7 +95,7 @@ def plotModel(arquivo):
     ax[0].plot(df_local['Tempo'], df_local['Microglia Ativada'], label='Micróglia Ativada', linewidth=3, color = 'tab:red')
 
     # Plota o total de Micróglia
-    ax[0].plot(df_local['Tempo'], df_local['Microglia Total'], label ='Micróglia Total', linewidth=3, color = 'tab:brown', linestyle = 'dotted')
+    ax[0].plot(df_local['Tempo'], df_local['Microglia Total'], label ='Micróglia Total', linewidth=3, color = 'tab:brown')
 
     # Plota os Oligodendrócitos
     ax[0].plot(df_local['Tempo'], df_local['Oligodendrócitos'], label='Oligodendrócitos', linewidth=3, color = 'tab:green')

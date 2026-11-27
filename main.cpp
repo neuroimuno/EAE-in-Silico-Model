@@ -18,7 +18,7 @@ void ParametersInitializer21DaysModel() {
     params.citoP = 198.0;
     params.citoA = 392.0;
     
-    params.MOG = false;        // microglia activation threshold
+    params.MOG = true;       // microglia activation threshold
     params.epsilon = 0.90;     // treatment efficacy
 }
 
