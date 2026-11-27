@@ -18,8 +18,8 @@ void ParametersInitializer21DaysModel() {
     params.citoP = 198.0;      // pg/ml                // basal pro-inflamatory cytokine concentration
     params.citoA = 392.0;      // pg/ml                // basal anti-inflamatory cytokine concentration
     
-    params.tHelper = 80.0;        // cells/mm²            // basal density of homeostasis Helper T cells
-    params.tCytotoxic = 160.0;    // cells/mm²            // basal density of homeostasis Cytotoxic T cells
+    params.tHelper = 3000.0;        // cells/mm²            // basal density of homeostasis Helper T cells
+    params.tCytotoxic = 3400.0;    // cells/mm²            // basal density of homeostasis Cytotoxic T cells
     
     params.alphaTH = 4.0e-1; // Helper T cells homeostasis rate
     params.alphaTC = 2.8e-1; // Cytotoxic T cells homeostasis rate
@@ -39,6 +39,18 @@ void ParametersInitializer21DaysModel() {
 
     params.MOG = true;         // microglia activation threshold
     params.epsilon = 0.0;      // treatment efficacy
+
+    // hill equations
+    params.alphaC = 1.0e-0; // Cytotoxic T cells proliferation rate
+    params.kappaR = 1000.0; // Treg cell population sizes leading to half maximal effect
+    params.h = 4.0; // Hill coefficient
+    params.gammaC = 2.0e-1; // Teff death, anergy and migration Rate
+    
+    // T regulatory cells
+    params.kappaC = 200.0; // T cytotoxic cell population sizes leading to half maximal effect
+    params.alphaR = 1.0e-0; // Regulatory T cells proliferation rate
+    params.gammaR = 2.0e-1; // Treg death and migration Rate
+
 }
 
 int main() { 

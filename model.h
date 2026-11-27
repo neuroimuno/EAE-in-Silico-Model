@@ -44,6 +44,20 @@ struct parameters {
 
     double MOG;       // microglia activation threshold
     double epsilon;   // treatment efficacy
+
+    // hill equations
+    // T effector cells
+    double alphaC;
+    double kappaR;
+    double h;
+    double gammaC;
+
+    // T regulatory cells
+    double kappaC;
+    double alphaR;
+    double gammaR;
+
+
 };
 
 extern parameters params;
