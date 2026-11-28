@@ -54,33 +54,29 @@ void calculateDerivatives(double *current_x, double *dxdt) {
 
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
-    double hillEffectPos = (TC * params.alphaC * pow(params.kappaR, params.h)) / (pow(params.kappaR, params.h) + pow(TR, params.h));
-    double hillEffectNeg = (TC * params.gammaC * pow(TR, params.h)) / (pow(params.kappaR, params.h) + pow(TR, params.h));
-    double hillRegulatory = (TR  * params.alphaR * pow(TC, params.h)) / (pow(params.kappaC, params.h) + pow(TC, params.h));
-
     //basal microglia
-    dxdt[0] = params.delta * (params.microglia - MB) - MOG * (1 - params.epsilon) * params.lambda * MB;
+    dxdt[0] = params.delta * (params.microglia - MB) - MOG * params.lambdaMA * MB;
     
     //activated microglia
-    dxdt[1] = MOG * ((1 - params.epsilon) * params.lambda * MB - (params.ni * CA));
+    dxdt[1] = MOG * (params.lambdaMA * MB - params.ni * CA);
     
     //oligodendrocyte
     dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gamma * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = MOG * (params.rhoCP * TH - params.alpha * CP);
+    dxdt[3] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = MOG * (params.rhoCA * TH - params.kappa * CA);
+    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCA * CA;
 
     //T helper lymphocyte
-    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper);
+    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + params.lambdaTH * MA - params.kappaTH * TR;
     
     //T cytotoxic lymphocyte
-    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + hillEffectPos - hillEffectNeg;
+    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + params.betaTC * TH - params.kappaTC * TR;
 
     //T regulatory lymphocyte
-    dxdt[7] = params.betaTR * TC + hillRegulatory - params.kappaTR * TR;
+    dxdt[7] = params.betaTR * TC - params.kappaTR * TR;
 
     
 

@@ -11,14 +11,14 @@ struct parameters {
     double microglia; // average microglia density               
     double oligod;    // average oligodendrocyte density              
     double delta;     // production rate of basal microglia
-    double lambda;    // production rate of microglia    
+    double lambdaMA;    // production rate of microglia    
     double ni;        // microglia decay rate                 
     double rho;       // production rate of oligodendrocyte
     double gamma;     // pro-inflamatory cytokine-induced oligodendrocyte damage
     double beta;      // cytokine production rate per microglia       
-    double alpha;     // pro-inflamatory cytokine decay rate                       
+    double alphaCP;     // pro-inflamatory cytokine decay rate                       
     double mi;        // anti-inflamatory cytokine production rate
-    double kappa;     // anti-inflamatory cytokine decay rate   
+    double alphaCA;     // anti-inflamatory cytokine decay rate   
     double citoP;
     double citoA;
 
@@ -40,22 +40,12 @@ struct parameters {
     double rhoCP;   // Cytotoxic T cells pró-inflamatory cytokine production rate
 
     double gammaTC; // Cytotoxic T cells oligodendrocyte damage rate
-
+    double lambdaTH; // Helper T cells activation rate
 
     double MOG;       // microglia activation threshold
     double epsilon;   // treatment efficacy
 
-    // hill equations
-    // T effector cells
-    double alphaC;
-    double kappaR;
-    double h;
-    double gammaC;
 
-    // T regulatory cells
-    double kappaC;
-    double alphaR;
-    double gammaR;
 
 
 };
