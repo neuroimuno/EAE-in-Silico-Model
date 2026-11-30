@@ -1,6 +1,6 @@
 *.exe
 .vscode/
-modelo.jpg
+*.jpg
 *.csv
 *.bat
 simulation
