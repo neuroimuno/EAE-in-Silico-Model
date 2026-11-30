@@ -77,9 +77,6 @@ void calculateDerivatives(double *current_x, double *dxdt) {
 
     //T regulatory lymphocyte
     dxdt[7] = params.betaTR * TC - params.kappaTR * TR;
-
-    
-
 }
 
 void writeFile(double *x, double t, ofstream &file) {
