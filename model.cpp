@@ -58,10 +58,10 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[2] = params.p * O * (1 - O/params.oligod) - params.gamma * MA; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = MOG * (params.beta * MA - params.alpha * CA);
+    dxdt[3] = params.beta * MA * (1 - MA/params.microglia) - params.alpha * CA;
     
     //anti-inflamatory cytokines
-    dxdt[4] = MOG * (params.mi * CP - params.kappa * CA);
+    dxdt[4] = params.mi * CP * (1 - CP/790) - params.kappa * CA;
 }
 
 void writeFile(double *x, double t, ofstream &file) {

@@ -109,7 +109,7 @@ def plotModel(arquivo):
     ax[0].tick_params(labelsize = 12)
     ax[0].set_ylim(-20, 450)
 
-    # plotMarkers(ax)
+    plotMarkers(ax)
 
     # Plota as Citocinas Pró-Inflamatórias
     ax[1].plot(df_local['Tempo'], df_local['Citocinas Pró-Inflamatórias'], label='Citocinas Pró-Inflamatórias', linewidth=3, color = 'tab:orange')
