@@ -1,14 +1,18 @@
 import pandas as pd
 import numpy as np
+import warnings
 import matplotlib.pyplot as plt
+from SALib.analyze import sobol as analyze_sobol
 
-print("Carregando séries temporais...")
-df_tempo = pd.read_csv('serie_temporal_completa.csv')
+problem = {
+    'num_vars': 13,
+    'names': [
+        'microglia', 'oligod', 'delta', 'lambda', 'ni', 'p',
+        'gamma', 'beta', 'alpha', 'mi', 'kappa', 'citoP', 'citoA'
+    ],
+    'bounds': [[0.5, 1.5] for _ in range(13)]
+}
 
-# Limpa eventuais espaços nos nomes das colunas
-df_tempo.columns = df_tempo.columns.str.strip()
-
-# Tuplas estruturadas como: (Nome exato no CSV, Nome formatado para exibição)
 variaveis = [
     ('Micróglia_Homeostatica', 'Micróglia Homeostática'),
     ('Micróglia_Ativa', 'Micróglia Ativa'),
@@ -18,30 +22,68 @@ variaveis = [
     ('Micróglia_Total', 'Micróglia Total')
 ]
 
-plt.rcParams['font.size'] = 10
-plt.rcParams['figure.autolayout'] = True
+print("Mapeando eixo do tempo...")
+col_tempo = pd.read_csv('serie_temporal_completa.csv', usecols=['tempo_t'], dtype=np.float32)['tempo_t']
+tempos = col_tempo.drop_duplicates().to_numpy()
+n_passos = len(tempos)
+total_sims = len(col_tempo) // n_passos
+del col_tempo
 
-fig, axes = plt.subplots(3, 2, figsize=(12, 10))
-axes = axes.flatten()
+print(f"Simulações: {total_sims} | Passos de tempo: {n_passos}")
 
-grupo_tempo = df_tempo.groupby('tempo_t')
+S1_tempo = np.zeros((n_passos, 6, 13))
+ST_tempo = np.zeros((n_passos, 6, 13))
 
-for idx, (col_csv, nome_display) in enumerate(variaveis):
-    if col_csv not in df_tempo.columns:
-        print(f"Erro: Coluna '{col_csv}' não encontrada no CSV.")
-        continue
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", category=RuntimeWarning)
+    for idx_var, (col_csv, nome_display) in enumerate(variaveis):
+        print(f"Processando {nome_display}...")
+        serie = pd.read_csv('serie_temporal_completa.csv', usecols=[col_csv], dtype=np.float32)[col_csv]
+        matriz_var = serie.to_numpy().reshape((total_sims, n_passos))
+        del serie
         
-    media = grupo_tempo[col_csv].mean()
-    std = grupo_tempo[col_csv].std()
-    tempo = media.index
+        for idx_t in range(n_passos):
+            y_fatia = matriz_var[:, idx_t].astype(np.float64)
+            Si = analyze_sobol.analyze(problem, y_fatia, print_to_console=False)
+            S1_tempo[idx_t, idx_var, :] = Si['S1']
+            ST_tempo[idx_t, idx_var, :] = Si['ST']
+        
+        del matriz_var
 
-    ax = axes[idx]
-    ax.plot(tempo, media, color='tab:blue', linewidth=2, label='Média')
-    ax.fill_between(tempo, media - std, media + std, color='tab:blue', alpha=0.2, label='±1 Desvio Padrão')
+        pd.DataFrame(ST_tempo[:, idx_var, :], index=tempos, columns=problem['names']).to_csv(f'sobol_ST_tempo_{col_csv}.csv')
+        pd.DataFrame(S1_tempo[:, idx_var, :], index=tempos, columns=problem['names']).to_csv(f'sobol_S1_tempo_{col_csv}.csv')
+
+plt.rcParams['font.size'] = 11
+estilos = ['-', '--', '-.', ':']
+cores = plt.cm.tab20(np.linspace(0, 1, 13))
+
+for idx_var, (col_csv, nome_display) in enumerate(variaveis):
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    fig.canvas.manager.set_window_title(f'Sobol ST - {nome_display}')
     
-    ax.set_title(f'{nome_display}')
-    ax.set_xlabel('Tempo (t)')
-    ax.grid(True, linestyle='--', alpha=0.6)
-    ax.legend(loc='upper right')
+    for idx_p, nome_param in enumerate(problem['names']):
+        ax.plot(
+            tempos,
+            ST_tempo[:, idx_var, idx_p],
+            label=nome_param,
+            color=cores[idx_p],
+            linestyle=estilos[idx_p % len(estilos)],
+            linewidth=1.8
+        )
+        
+    ax.set_title(f'Índices de Sobol de Ordem Total ($S_{{T_i}}$) - {nome_display}', fontsize=13)
+    ax.set_xlabel('Tempo (t)', fontsize=11)
+    ax.set_ylabel('Índice de Sobol ($S_{T_i}$)', fontsize=11)
+    
+    y_min = min(0.0, np.nanmin(ST_tempo[:, idx_var, :]) * 1.05)
+    y_max = max(0.7, np.nanmax(ST_tempo[:, idx_var, :]) * 1.05)
+    ax.set_ylim(y_min, y_max)
+    
+    ax.set_xlim(tempos[0], tempos[-1])
+    ax.grid(True, linestyle=':', alpha=0.6)
+    ax.legend(ncol=2, fontsize=9.5, loc='upper right', frameon=True)
+    
+    fig.tight_layout()
+    fig.savefig(f'sobol_ST_temporal_{col_csv}.png', dpi=300)
 
 plt.show()

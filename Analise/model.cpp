@@ -55,7 +55,7 @@ void calculateDerivatives(double *current_x, double *dxdt)
 
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
-    // basal microglia
+    // basal microgliaf
     dxdt[0] = params.delta * (params.microglia - MB) - MOG * (1 - params.epsilon) * params.lambda * MB;
     
     // activated microglia
