@@ -1,2 +1,0 @@
-não colocar multiplicação os bounds colocar os valores minimos e maximos
-não pode ser bonito tem q ser feio

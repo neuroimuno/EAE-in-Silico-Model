@@ -1,136 +1,72 @@
 #include <iostream>
 #include <iomanip>
 #include <fstream>
+#include <cmath>
 #include "model.h"
 using namespace std;
 
 parameters params;
 
-void solveModel(double *x, double dt, double t_final, const string &file_name) {
-    ofstream file(file_name);
-
-    if (!file.is_open()) {
-        cerr << "ERRO AO ABRIR O ARQUIVO" << endl;
-        return;
-    }
-
+void solveModel(double *x, double dt, double t_final) 
+{
+    int step = 0;
     double t = 0.0;
-    file << "tempo,microglia,celula-iba1+,oligodendrocytes,citocinaPro,citocinaAnti,totalMicroglia,tCD4,tCD8\n"; // HEADER OF THE CSV FILE
-    writeFile(x, t, file); // PRINT THE INITIAL CONDITION IN file_name (.csv)
-
-    //PRINT EACH DATA IN file_name (.csv)
-    while (t < t_final) {
+    
+    while (t < t_final) 
+    {
         eulerMethod(x, dt);
-        x[7] = x[0] + x[1]; // Update total microglia
+        x[5] = x[0] + x[1]; 
         t += dt;
-        writeFile(x, t, file); 
+        step++;
+
+        // Grava apenas a cada 100 passos (ex: t = 1.0, 2.0, 3.0...)
+        if (step % 50 == 0) 
+            cout << t << "," << x[0] << "," << x[1] << "," 
+            << x[2] << "," << x[3] << "," << x[4] << "," << x[5] << endl;
     }
 
-    cout << "SIGNAL: " << params.MOG << endl;
-    cout << "epsilon: " << params.epsilon << endl;
-
-    file.close();
 }
 
-void eulerMethod(double *x, double dt) {
-    double dxdt[NUM_VAR];
+void eulerMethod(double *x, double dt) 
+{
+    double dxdt[NUM_VAR_M2];
     
     calculateDerivatives(x, dxdt);
 
-    for(int i = 0; i < NUM_VAR; i++) {
+    for(int i = 0; i < NUM_VAR_M2; i++) 
+    {
         x[i] = x[i] + dt * dxdt[i];
+
+        if (isnan(x[i]) || isinf(x[i])) 
+            x[i] = 0.0;
+        
+        if (x[i] < 0.0) 
+            x[i] = 0.0;
     }
 }
 
-void calculateDerivatives(double *current_x, double *dxdt) {
+void calculateDerivatives(double *current_x, double *dxdt) 
+{
     double MB = current_x[0];  // MB = basal density of microglias (cells/mm²)
     double MA = current_x[1];  // MA = density of activated microglias (cells/mm²)
     double O  = current_x[2];  // O  = density of oligodendrocytes (cells/mm²)
     double CP = current_x[3];  // CP = concentration of pro-inflamatory cytokines (pg/ml)
     double CA = current_x[4];  // CA = concentration of anti-inflamatory cytokines (pg/ml)
-    double TH = current_x[5];  // TH = density of CD4+ T cells () 
-    double TC = current_x[6];  // TC = density of CD8+ T cells ()
 
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
-    //basal microglia
+    // basal microgliaf
     dxdt[0] = params.delta * (params.microglia - MB) - MOG * (1 - params.epsilon) * params.lambda * MB;
     
-    //activated microglia
+    // activated microglia
     dxdt[1] = MOG * ((1 - params.epsilon) * params.lambda * MB - (params.ni * CA));
     
-    //oligodendrocyte
-    dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gamma * MA - params.gammaTCD8 * TC; 
+    // oligodendrocyte
+    dxdt[2] = params.p * O * (1 - O/params.oligod) - params.gamma * MA; 
 
-    //pro-inflamatory cytokines
-    dxdt[3] = MOG * (params.rhoTCD8 * TC - params.alpha * CP);
+    // pro-inflamatory cytokines
+    dxdt[3] = MOG * (params.beta * MA - params.alpha * CA);
     
-    //anti-inflamatory cytokines
-    dxdt[4] = MOG * (params.rhoTCD4 * TH - params.kappa * CA);
-
-    //T CD4+ lymphocyte
-    dxdt[5] = params.alphaTCD4 * (params.tCD4 - TH) + params.betaTCD4 * TH - params.kappaTCD4 * CA;
-    
-    //T CD8+ lymphocyte
-    dxdt[6] = params.alphaTCD8 * (params.tCD8 - TC) + params.betaTCD8 * TC - params.kappaTCD8 * CA;
-}
-
-void writeFile(double *x, double t, ofstream &file) {
-    // PRINT MODEL: time,microglia,celula-iba1+,oligodendrocytes,proInfCytokines,antiInfCytokine,totalMicroglia, tCD4+, tCD8+
-    file << fixed << setprecision(3);
-    file << t << ",";       // Time
-    file << x[0] << ",";    // Microglia
-    file << x[1] << ",";    // Celulas Iba-1+
-    file << x[2] << ",";    // Oligodendrocyte     
-    file << x[3] << ",";    // Pro-Inflamatory Cytokines
-    file << x[4] << ",";    // Anti-Inflamatory Cytokines
-    file << x[5] << ",";   // T CD4+ lymphocyte
-    file << x[6] << ",";   // T CD8+ lymphocyte    
-    file << x[7] << "\n";   // Total Microglia
-}
-
-/* void rk4(double *x, double dt) {
-    double k1[NUM_VAR_M1], k2[NUM_VAR_M1], k3[NUM_VAR_M1], k4[NUM_VAR_M1];
-    double temp[NUM_VAR_M1];
-    
-    //k1
-    calculateDerivativesModel1(x, k1);
-    for(int i = 0; i < NUM_VAR_M1; i++)
-        temp[i] = x[i] + 0.5 * dt * k1[i];    
-
-    //k2
-    calculateDerivativesModel1(temp, k2);
-    for(int i = 0; i < NUM_VAR_M1; i++)
-        temp[i] = x[i] + 0.5 * dt * k2[i];
-    
-    //k3    
-    calculateDerivativesModel1(temp, k3);
-    for(int i = 0; i < NUM_VAR_M1; i++) 
-        temp[i] = x[i] + dt * k3[i];
-
-    //k4
-    calculateDerivativesModel1(temp, k4);
-
-    //atualiza as variaveis
-    for(int i = 0; i < NUM_VAR_M1; i++) {
-        x[i] += (dt/6.0) * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]);
-        if(x[i] <= 0)
-            x[i] = 0.0;
-    }
-}
- */
-
-void runEpsilonSweep(double dt, double t_final) {
-    cout << "Running epsilon sweep..." << endl;
-    for(params.epsilon+0.1; params.epsilon < 1; params.epsilon+=0.1) {
-        cout << "Running simulation with epsilon = " << params.epsilon << endl;
-        double y[NUM_VAR] = {params.microglia, 0.0, 400.0, params.citoP, params.citoA, params.microglia};
-        string epsilonStr = to_string(params.epsilon);
-        epsilonStr.erase(epsilonStr.find_last_not_of('0') + 1, std::string::npos); // Remove extra zeros
-        if (epsilonStr.back() == '.') {
-            epsilonStr += '0';
-        }
-        string fileNameModel2 = "dadosModelo2_epsilon_" + epsilonStr + ".csv";
-        solveModel(y, dt, t_final, fileNameModel2);
-    }
+    // anti-inflamatory cytokines
+    dxdt[4] = MOG * (params.mi * CP - params.kappa * CA);
 }
