@@ -36,6 +36,7 @@ void eulerMethod(double *x, double dt) {
 
     for(int i = 0; i < NUM_VAR_M2; i++) {
         x[i] = x[i] + dt * dxdt[i];
+        
     }
 }
 
@@ -52,7 +53,7 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[0] = params.delta * (params.microglia - MH) - MOG * (1 - params.epsilon) * params.lambda * MH;
     
     //activated microglia
-    dxdt[1] = MOG * ((1 - params.epsilon) * params.lambda * MH - (params.ni * CA));
+    dxdt[1] = MOG * ((1 - params.epsilon) * params.lambda * MH - params.ni * CA);
     
     //oligodendrocyte
     dxdt[2] = params.p * O * (1 - O/params.oligod) - params.gamma * MA; 
@@ -61,7 +62,7 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[3] = params.beta * MA * (1 - MA/params.microglia) - params.alpha * CA;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.mi * CP * (1 - CP/790) - params.kappa * CA;
+    dxdt[4] = params.mi * CP * (1 - CP/params.citoPExp) - params.kappa * CA;
 }
 
 void writeFile(double *x, double t, ofstream &file) {

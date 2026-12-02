@@ -22,6 +22,7 @@ struct parameters {
     double kappa;     // anti-inflamatory cytokine decay rate   
     double citoP;
     double citoA;
+    double citoPExp;
 
     double MOG;       // microglia activation threshold
     double epsilon;   // treatment efficacy
