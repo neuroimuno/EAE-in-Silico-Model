@@ -58,16 +58,16 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[0] = params.delta * (params.microglia - MB) - MOG * params.lambdaMA * MB;
     
     //activated microglia
-    dxdt[1] = MOG * (params.lambdaMA * MB - params.ni * CA);
+    dxdt[1] = MOG * (params.lambdaMA * MB - params.kappaMA * CA);
     
     //oligodendrocyte
-    dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gamma * MA - params.gammaTC * TC; 
+    dxdt[2] = params.rhoO * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCP * CP;
+    dxdt[3] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCA * CA;
+    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCA * CA;
 
     //T helper lymphocyte
     dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + params.lambdaTH * MA - params.kappaTH * TR;
@@ -76,7 +76,7 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + params.betaTC * TH - params.kappaTC * TR;
 
     //T regulatory lymphocyte
-    dxdt[7] = params.betaTR * TC - params.kappaTR * TR;
+    dxdt[7] = params.betaTR * (TC + TH) - params.kappaTR * TR;
 
     
 
