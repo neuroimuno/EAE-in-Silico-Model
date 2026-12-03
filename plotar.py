@@ -111,7 +111,7 @@ def plotModel(arquivo):
         print(f"Erro ao ler o arquivo2: {e}")
         exit()
 
-    fig, ax = plt.subplots(1,3, figsize = (18, 6))
+    fig, ax = plt.subplots(1,3, figsize = (16, 5))
 
     # Plota a Microglia basal
     ax[0].plot(df_local['Tempo'], df_local['Micróglia Basal'], label='Basal Microglia', linewidth=3, color = 'tab:purple')

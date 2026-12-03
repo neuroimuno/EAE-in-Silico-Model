@@ -18,7 +18,7 @@ void ParametersInitializer21DaysModel() {
     params.alphaTC = 2.8e-1; // Cytotoxic T cells homeostasis rate
 
     params.betaTH = 6.0e-1;  // Helper T cells proliferation rate
-    params.betaTC = 3.9e-1;  // Cytotoxic T cells proliferation rate
+    params.betaTC = 1.0e-1;  // Cytotoxic T cells proliferation rate
     params.betaTR = 6.0e-2;  // Regulatory T cells proliferation rate
 
     params.kappaMA = 1.5e-2; // microglia decay rate 
