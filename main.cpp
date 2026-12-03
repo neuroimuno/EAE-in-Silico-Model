@@ -6,15 +6,16 @@ using namespace std;
 void ParametersInitializer21DaysModel() {
     params.microglia = 350.0; // cells/mm²            // average microglia density                     
     params.oligod = 400.0;    // cells/mm²            // average oligodendrocyte density                             
-    params.delta = 1.0e-2;    // dia^-1               // production rate of microglia
-    params.lambda = 4.0e-2;   // cells/mm²*dia        // activation rate of microglia by basal microglia
-    params.ni = 0.1e-2;       // cells/mm²*dia        // microglia decay rate 
-    params.p = 1.0e-2;        // dia^-1               // production rate of oligodendrocyte
-    params.gamma = 1.0e-2;    // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine -induced oligodendrocyte damage 
-    params.beta = 3.0e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
-    params.alpha = 0.1e-2;    // dia^-1               // pro-inflamatory cytokine decay rate                                  
-    params.mi = 1.0e-2;       // dia^-1               // anti-inflamatory cytokine production rate 
-    params.kappa = 0.0e-2;    // dia^-1               // anti-inflamatory cytokine decay rate 
+    params.deltaMH = 2.4e-1;    // dia^-1               // production rate of microglia
+    params.deltaCP = 0.1e-1;  // dia^-1               // production rate of pro-inflamatory cytokines
+    params.lambda = 1.3e-1;   // cells/mm²*dia        // activation rate of microglia by basal microglia
+    params.ni = 2.2e-2;       // cells/mm²*dia        // microglia decay rate 
+    params.p = 1.0e-1;        // dia^-1               // production rate of oligodendrocyte
+    params.gamma = 4.0e-2;    // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine -induced oligodendrocyte damage 
+    params.beta = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
+    params.alpha = 1.3e-1;    // dia^-1               // pro-inflamatory cytokine decay rate                                  
+    params.mi = 5.6e-1;       // dia^-1               // anti-inflamatory cytokine production rate 
+    params.kappa = 3.0e-1;    // dia^-1               // anti-inflamatory cytokine decay rate 
     params.citoP = 198.0;
     params.citoA = 392.0;
     params.citoPExp = 790.0; // Experimental concentration of pro-inflammatory cytokines (pg/ml)
@@ -29,7 +30,7 @@ int main() {
     ParametersInitializer21DaysModel();
 
     double dt = 0.01;      // TIME STEP (DAYS)
-    double t_final = 150.0;  // FINAL TIME (DAYS)
+    double t_final = 40.0;  // FINAL TIME (DAYS)
 
     // INITIAL CONDITIONS
     //    x[6]            = {MB[0], MA[0], O[0], CP[0], CA[0], T[0]}

@@ -11,7 +11,8 @@
 struct parameters {
     double microglia; // average microglia density               
     double oligod;    // average oligodendrocyte density              
-    double delta;     // production rate of basal microglia
+    double deltaMH;     // production rate of basal microglia
+    double deltaCP;     // production rate of pro-inflamatory cytokines
     double lambda;    // production rate of microglia    
     double ni;        // microglia decay rate                 
     double p;         // production rate of oligodendrocyte
