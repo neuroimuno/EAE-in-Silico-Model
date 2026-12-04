@@ -21,7 +21,7 @@ void ParametersInitializer21DaysModel() {
     params.citoPExp = 790.0; // Experimental concentration of pro-inflammatory cytokines (pg/ml)
     
 
-    params.MOG = true;       // microglia activation threshold
+    params.MOG = false;       // microglia activation threshold
     params.epsilon = 0.0;     // treatment efficacy
 }
 

@@ -45,4 +45,4 @@ void ParametersInitializer21DaysModel();
 
 void runEpsilonSweep(double dt, double t_final);
 
-#endif 
+#endif

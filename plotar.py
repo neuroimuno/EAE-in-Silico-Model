@@ -107,9 +107,9 @@ def plotModel(arquivo):
     ax[0].grid(True) 
     ax[0].legend(fontsize = 10, loc = 'center left') 
     ax[0].tick_params(labelsize = 12)
-    ax[0].set_ylim(-20, 500)
+    ax[0].set_ylim(-200, 500)
 
-    plotMarkers(ax)
+    # plotMarkers(ax)
 
     # Plota as Citocinas Pró-Inflamatórias
     ax[1].plot(df_local['Tempo'], df_local['Citocinas Pró-Inflamatórias'], label='Citocinas Pró-Inflamatórias', linewidth=3, color = 'tab:orange')
@@ -124,7 +124,7 @@ def plotModel(arquivo):
     ax[1].grid(True) 
     ax[1].legend(fontsize = 10) 
     ax[1].tick_params(labelsize = 12)
-    ax[1].set_ylim(-100, 2000)
+    ax[1].set_ylim(-300, 2000)
     plt.tight_layout() 
     plt.savefig('modelo.jpg')
 
