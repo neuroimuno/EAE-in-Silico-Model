@@ -43,7 +43,7 @@ void eulerMethod(double *x, double dt) {
 }
 
 void calculateDerivatives(double *current_x, double *dxdt) {
-    double MB = current_x[0];  // MB = basal density of microglias (cells/mm²)
+    double MH = current_x[0];  // MH = basal density of microglias (cells/mm²)
     double MA = current_x[1];  // MA = density of activated microglias (cells/mm²)
     double O  = current_x[2];  // O  = density of oligodendrocytes (cells/mm²)
     double CP = current_x[3];  // CP = concentration of pro-inflamatory cytokines (pg/ml)
@@ -54,20 +54,20 @@ void calculateDerivatives(double *current_x, double *dxdt) {
 
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
-    //basal microglia
-    dxdt[0] = params.delta * (params.microglia - MB) - MOG * params.lambdaMA * MB;
+    //homeostatic microglia
+    dxdt[0] = params.delta * (params.microglia - MH) - MOG * params.lambdaMA * MH;
     
     //activated microglia
-    dxdt[1] = MOG * params.lambdaMA * MB - params.ni * CA;
+    dxdt[1] = MOG * params.lambdaMA * MH - params.kappaMA * CA;
     
     //oligodendrocyte
-    dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gamma * MA - params.gammaTC * TC; 
+    dxdt[2] = params.rhoO * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCP * CP;
+    dxdt[3] = params.rhoCP * TH * (1 - TH/params.tHelper) - params.kappaCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCA * CA;
+    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCA * CA;
 
     //T helper lymphocyte
     dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.lambdaTH * MA - params.kappaTH * TR;
