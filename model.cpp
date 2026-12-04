@@ -58,7 +58,7 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[0] = params.delta * (params.microglia - MB) - MOG * params.lambdaMA * MB;
     
     //activated microglia
-    dxdt[1] = MOG * (params.lambdaMA * MB - params.ni * CA);
+    dxdt[1] = MOG * params.lambdaMA * MB - params.ni * CA;
     
     //oligodendrocyte
     dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gamma * MA - params.gammaTC * TC; 
@@ -70,13 +70,13 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.alphaCA * CA;
 
     //T helper lymphocyte
-    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + params.lambdaTH * MA - params.kappaTH * TR;
+    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.lambdaTH * MA - params.kappaTH * TR;
     
     //T cytotoxic lymphocyte
-    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + params.betaTC * TH - params.kappaTC * TR;
+    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH - params.kappaTC * TR;
 
     //T regulatory lymphocyte
-    dxdt[7] = params.betaTR * TC - params.kappaTR * TR;
+    dxdt[7] = (1 - params.epsilon) * params.betaTR * (TH + TC) - params.kappaTR * TR;
 }
 
 void writeFile(double *x, double t, ofstream &file) {

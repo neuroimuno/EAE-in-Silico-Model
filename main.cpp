@@ -32,7 +32,7 @@ void ParametersInitializer21DaysModel() {
     params.kappaTC = 5.0e-2; // Cytotoxic T cells decay rate
     params.kappaTR = 9.0e-2; // Regulatory T cells decay rate
 
-    params.rhoCA = 4.4e-1;    // Helper T cells anti-inflamatory cytokine production rate
+    params.rhoCA = 4.8e-1;    // Helper T cells anti-inflamatory cytokine production rate
     params.rhoCP = 2.0e-1;    // Cytotoxic T cells pró-inflamatory cytokine production rate    
 
     params.gammaTC = 1.0e-5; // Cytotoxic T cells oligodendrocyte damage rate
