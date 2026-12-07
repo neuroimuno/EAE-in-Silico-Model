@@ -10,13 +10,13 @@
 struct parameters {
     double microglia; // average microglia density               
     double oligod;    // average oligodendrocyte density              
-    double delta;     // production rate of basal microglia
     double citoP;
     double citoA;
 
     double tHelper;       // basal density of Helper T cells
     double tCytotoxic;    // basal density of Cytotoxic T cells
     
+    double alphaMH;     // production rate of basal microglia
     double alphaTH; // Helper T cells homeostasis rate
     double alphaTC; // Cytotoxic T cells homeostasis rate
 

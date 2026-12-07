@@ -55,7 +55,7 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
     //homeostatic microglia
-    dxdt[0] = params.delta * (params.microglia - MH) - MOG * params.lambdaMA * MH;
+    dxdt[0] = params.alphaMH * (params.microglia - MH) - MOG * params.lambdaMA * MH;
     
     //activated microglia
     dxdt[1] = MOG * params.lambdaMA * MH - params.kappaMA * CA;
@@ -64,10 +64,10 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[2] = params.rhoO * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.rhoCP * TH * (1 - TH/params.tHelper) - params.kappaCP * CP;
+    dxdt[3] = params.rhoCP * TH - params.kappaCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCA * CA;
+    dxdt[4] = params.rhoCA * TH  - params.kappaCA * CA;
 
     //T helper lymphocyte
     dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.lambdaTH * MA - params.kappaTH * TR;
