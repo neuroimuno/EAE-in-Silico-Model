@@ -36,7 +36,7 @@ struct parameters {
 
     double miMA;
     double miCP;
-    double miCA;
+    double miCA;    
 
     double rho;       // production rate of oligodendrocyte
 

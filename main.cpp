@@ -11,32 +11,37 @@ void ParametersInitializer21DaysModel() {
     params.tHelper = 3000.0;       // cells/mm²            // basal density of homeostasis Helper T cells
     params.tCytotoxic = 3400.0;    // cells/mm²            // basal density of homeostasis Cytotoxic T cells
     
-    params.alphaMH = 1.9e-1;     // dia^-1               // production rate of microglia
-    params.alphaTH = 5.0e-1; // Helper T cells homeostasis rate
-    params.alphaTC = 2.8e-1; // Cytotoxic T cells homeostasis rate
+    params.deltaMH = 1.9e-1;     // dia^-1               // production rate of microglia
+    params.lambda1MH = 1.0e-1;    // cells/mm²*dia        // activation rate of microglia by basal microglia
+    params.lambda2MH = 1.0e-1;    // cells/mm²*dia        // activation rate of microglia by basal microglia
+    params.niMA = 1.0e-1;
+    params.miMA = 1.5e-2; // microglia decay rate 
 
-    params.betaTC = 1.0e-1;  // Cytotoxic T cells proliferation rate
-    params.betaTR = 2.0e-1;  // Regulatory T cells proliferation rate
-
-    params.kappaMA = 1.5e-2; // microglia decay rate 
-    params.kappaTH = 6.0e-2; // Helper T cells decay rate
-    params.kappaTC = 1.0e-1; // Cytotoxic T cells decay rate
-    params.kappaTR = 2.0e-1; // Regulatory T cells decay rate
-    params.kappaCA = 3.2e-1;
-    params.kappaCP = 8.8e-1;
-
-    params.rhoO = 6.5e-1;       // dia^-1               // production rate of oligodendrocyte
-    params.rhoCA = 2.1e-1;    // Helper T cells anti-inflamatory cytokine production rate
-    params.rhoCP = 2.5e-1;    // Cytotoxic T cells pró-inflamatory cytokine production rate    
-
+    params.rho = 6.5e-1;       // dia^-1               // production rate of oligodendrocyte
     params.gammaMA = 7.3e-2;     // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine-induced oligodendrocyte damage 
     params.gammaTC = 4.0e-3; // Cytotoxic T cells oligodendrocyte damage rate
 
+    params.deltaCP = 1.0e-1;
+    params.betaCP = 0.0e-1;
+    params.miCP = 8.8e-1;
+
+    params.deltaCA = 1.0e-1;
+    params.betaCA = 0.0e-1;
+    params.miCA = 3.2e-1;
+
+    params.deltaTH = 5.0e-1; // Helper T cells homeostasis rate
+    params.betaTH = 0.0e-1;
+    params.kappaTH = 6.0e-2; // Helper T cells decay rate
+    
+    params.deltaTC = 2.8e-1; // Cytotoxic T cells homeostasis rate
+    params.betaTC = 1.0e-1;  // Cytotoxic T cells proliferation rate
+    params.kappaTC = 1.0e-1; // Cytotoxic T cells decay rate
+    
+    params.betaTR = 2.0e-1;  // Regulatory T cells proliferation rate
+    params.kappaTR = 2.0e-1; // Regulatory T cells decay rate
+
     params.MOG = true;         // microglia activation threshold
     params.epsilon = 0.0;      // treatment efficacy
-
-    params.lambdaMA = 1.0e-1;    // cells/mm²*dia        // activation rate of microglia by basal microglia
-    params.lambdaTH = 8.0e-1;
 
 }
 
