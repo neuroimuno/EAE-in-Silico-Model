@@ -15,8 +15,8 @@ problem = {
     'bounds': [[0.5, 1.5] for _ in range(13)]
 }
 
-# 2. Amostragem de Sobol (lembre-se de mudar para N=2**17 no rodizio final)
-param_values = sobol.sample(problem, N=2**17)
+# 2. Amostragem de Sobol
+param_values = sobol.sample(problem, N=10240)
 print(f"Total de simulações a executar: {len(param_values)}")
 
 # 3. Execução das simulações salvando a série temporal diretamente em CSV
@@ -62,7 +62,7 @@ Y_final = rodar_simulacoes(param_values)
 np.savetxt('param_values.csv', param_values, delimiter=',', header=','.join(problem['names']), comments='')
 np.savetxt('resultados_Y_final.csv', Y_final, delimiter=',', header='Micróglia Homeostatica,Micróglia Ativa,Oligodendrócitos,Citocina Pro,Citocina Anti,Micróglia Total,Tempo', comments='')
 
-# 5. Cálculo e Salvamento dos Índices de Sensibilidade de Sobol (Apenas para as 6 variáveis biológicas)
+# 5. Cálculo e Salvamento dos Índices de Sensibilidade de Sobol
 nomes_saidas = ['Micróglia Homeostatica', 'Micróglia Ativa', 'Oligodendrócitos', 'Citocina Pro', 'Citocina Anti', 'Micróglia Total']
 
 # Y_final.T[:6] ignora a 7ª coluna (Tempo)
