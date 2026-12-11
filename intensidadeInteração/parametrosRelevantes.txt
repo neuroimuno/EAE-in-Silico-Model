@@ -38,46 +38,6 @@ Dia	        Citocina Anti	    Citocina Pró	    Micróglia Ativa	    Micróglia 
 21	        microglia (36%)	    mi (27%)	        beta (23%)	        microglia (58%)	            microglia (29%)	    oligod (38%)
 
 
-Resumo Geral
-            Citocina Anti	Citocina Pró	Micróglia Ativa		Micróglia Homeostática		Micróglia Total	    Oligodendrócitos    Média Global
-microglia   27,82%	        26,07%	        43,78%	            64,67%	                    66,62%	            8,91%               39,65%
-oligod	    0,00%	        0,00%	        0,00%	            0,00%	                    0,00%	            63,29%              10,55%
-delta	    1,89%	        1,64%	        4,15%	            12,49%	                    7,86%	            0,78%               4,80%
-lambda	    10,44%	        10,49%	        16,98%	            20,09%	                    1,29%	            2,72%               10,33%
-ni	        5,57%	        4,40%	        11,01%	            0,00%	                    7,68%	            1,87%               5,09%
-p	        0,00%	        0,00%	        0,00%	            0,00%	                    0,00%	            4,27%               0,71%
-gamma	    0,00%	        0,00%	        0,00%	            0,00%	                    0,00%	            6,52%               1,09%
-beta	    11,56%	        12,24%	        7,42%	            0,00%	                    5,41%	            0,99%               6,27%
-alpha	    3,95%	        3,66%	        2,23%	            0,00%	                    1,62%	            0,31%               1,96%
-mi	        10,47%	        12,24%	        3,89%	            0,00%	                    2,69%	            0,69%               5,00%
-kappa	    7,22%	        7,44%	        2,26%	            0,00%	                    1,55%	            0,43%               3,15%
-citoP	    6,24%	        11,08%	        0,66%	            0,00%	                    0,40%	            0,16%               3,09%
-citoA	    4,03%	        0,96%	        0,19%	            0,00%	                    0,07%	            0,01%               0,88%
-
-Dia	        Citocina Anti	    Citocina Pró	    Micróglia Ativa	    Micróglia Homeostática      Micróglia Total	    Oligodendrócitos
-1	        citoA (59%)	        citoP (96%)	        microglia (52%)	    microglia (95%)	            microglia (100%)	oligod (96%)
-2	        citoP (28%)	        citoP (73%)	        microglia (56%)	    microglia (87%)	            microglia (99%)	    oligod (97%)
-3	        mi (29%)	        citoP (38%)	        microglia (59%)	    microglia (79%)	            microglia (97%) 	oligod (95%)
-4	        mi (29%)	        microglia (27%)	    microglia (61%)	    microglia (73%)     	    microglia (94%)	    oligod (93%)
-5	        mi (25%)	        microglia (32%)	    microglia (62%)	    microglia (68%)	            microglia (91%)	    oligod (89%)
-6	        mi (21%)	        microglia (34%)	    microglia (62%)	    microglia (65%)	            microglia (88%)	    oligod (84%)
-7	        microglia (24%)	    microglia (36%)	    microglia (62%)	    microglia (63%)	            microglia (85%)	    oligod (78%)
-8	        microglia (28%)	    microglia (36%)	    microglia (60%)	    microglia (62%)	            microglia (81%)	    oligod (72%)
-9	        microglia (31%)	    microglia (36%)	    microglia (58%)	    microglia (61%)	            microglia (78%)	    oligod (66%)
-10	        microglia (34%)	    microglia (36%)	    microglia (55%)	    microglia (60%)	            microglia (74%)	    oligod (61%)
-11	        microglia (36%)	    microglia (35%)	    microglia (51%)	    microglia (60%)	            microglia (69%)	    oligod (57%)
-12	        microglia (37%)	    microglia (34%)	    microglia (47%)	    microglia (59%)	            microglia (64%)	    oligod (53%)
-13	        microglia (39%)	    microglia (32%)	    microglia (42%)	    microglia (59%)	            microglia (60%)	    oligod (51%)
-14	        microglia (40%)	    microglia (30%)	    microglia (37%)	    microglia (59%)	            microglia (54%)	    oligod (48%)
-15	        microglia (40%)	    microglia (28%)	    microglia (33%)	    microglia (59%)	            microglia (50%)	    oligod (46%)
-16	        microglia (41%)	    microglia (26%)	    microglia (28%)	    microglia (59%)	            microglia (45%)	    oligod (44%)
-17	        microglia (41%)	    microglia (24%)	    microglia (24%)	    microglia (59%)	            microglia (41%)	    oligod (42%)
-18	        microglia (40%) 	mi (24%)	        microglia (21%)	    microglia (58%)	            microglia (37%)	    oligod (41%)
-19	        microglia (39%)	    mi (25%)	        ni (22%)	        microglia (58%)	            microglia (34%)	    oligod (40%)
-20	        microglia (38%)	    mi (26%)	        ni (22%)	        microglia (58%)	            microglia (31%)	    oligod (39%)
-21	        microglia (36%)	    mi (27%)	        beta (23%)	        microglia (58%)	            microglia (29%)	    oligod (38%)
-
-
 Micróglia Homeostática
 
 Dia	microglia	oligod	delta	lambda	ni	    p	    gamma	beta	alpha	mi	    kappa	citoP	citoA
