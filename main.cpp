@@ -6,22 +6,27 @@ using namespace std;
 void ParametersInitializer21DaysModel() {
     params.microglia = 350.0; // cells/mm²            // average microglia density                     
     params.oligod = 400.0;    // cells/mm²            // average oligodendrocyte density                             
-    params.deltaMH = 2.4e-1;    // dia^-1               // production rate of microglia
-    params.deltaCP = 0.2e-1;  // dia^-1               // production rate of pro-inflamatory cytokines
-    params.lambda = 1.3e-1;   // cells/mm²*dia        // activation rate of microglia by basal microglia
-    params.ni = 2.2e-2;       // cells/mm²*dia        // microglia decay rate 
+    params.citoP = 198.0;    // cells/mm²            // average pro-inflamatory cytokine concentration
+    params.citoA = 392.0;    // cells/mm²            // average anti-inflamatory cytokine concentration              
+    
+    params.deltaMH = 2.4e-1;  // dia^-1               // production rate of microglia
+    params.lambda = 7.0e-1;   // cells/mm²*dia        // activation rate of microglia by basal microglia
+    params.ni = 4.0e-3;       // cells/mm²*dia        // microglia decay rate 
+    params.betaMA = 1.2e-3;   // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
+    params.miMA = 1.0e-1;     // dia^-1               // anti-inflamatory cytokine production rate 
+
     params.p = 1.0e-1;        // dia^-1               // production rate of oligodendrocyte
     params.gamma = 4.0e-2;    // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine -induced oligodendrocyte damage 
-    params.beta = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
-    params.alpha = 1.3e-1;    // dia^-1               // pro-inflamatory cytokine decay rate                                  
-    params.mi = 5.6e-1;       // dia^-1               // anti-inflamatory cytokine production rate 
-    params.kappa = 3.0e-1;    // dia^-1               // anti-inflamatory cytokine decay rate 
-    params.citoP = 198.0;
-    params.citoA = 392.0;
-    params.citoPExp = 790.0; // Experimental concentration of pro-inflammatory cytokines (pg/ml)
     
+    params.deltaCP = 1.0e-2;  // dia^-1               // production rate of pro-inflamatory cytokines
+    params.betaCP = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
+    params.alpha = 5.0e-3;    // dia^-1               // pro-inflamatory cytokine decay rate                                  
+    
+    params.deltaCA = 1.0e-2;  // dia^-1               // production rate of pro-inflamatory cytokines
+    params.betaCA = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
+    params.kappa = 3.0e-1;    // dia^-1               // anti-inflamatory cytokine decay rate 
 
-    params.MOG = false;       // microglia activation threshold
+    params.MOG = 1;       // microglia activation threshold
     params.epsilon = 0.0;     // treatment efficacy
 }
 
