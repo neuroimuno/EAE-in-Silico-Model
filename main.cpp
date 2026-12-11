@@ -27,8 +27,8 @@ void ParametersInitializer21DaysModel() {
     params.betaCA = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
     params.kappaCA = 4.0e-1;    // dia^-1               // anti-inflamatory cytokine decay rate 
 
-    params.MOG = 0;       // microglia activation threshold
-    params.epsilon = 0.0;     // treatment efficacy
+    params.MOG = 1;       // microglia activation threshold
+    params.epsilon = 0.90;     // treatment efficacy
 }
 
 int main() { 

@@ -124,7 +124,7 @@ def plotModel(arquivo):
     ax[1].grid(True) 
     ax[1].legend(fontsize = 10) 
     ax[1].tick_params(labelsize = 12)
-    #ax[1].set_ylim(-300, 2000)
+    ax[1].set_ylim(-20, 2000)
     plt.tight_layout() 
     plt.savefig('modelo.jpg')
 
