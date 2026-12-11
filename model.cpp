@@ -55,28 +55,28 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
     //homeostatic microglia
-    dxdt[0] = params.alphaMH * (params.microglia - MH) - MOG * params.lambdaMA * MH;
-    
+    dxdt[0] = params.deltaMH * (params.microglia - MH) - MOG * params.lambda1MH * MH / (1 + params.niMA * CA) - params.lambda2MH * MH;
+
     //activated microglia
-    dxdt[1] = MOG * params.lambdaMA * MH - params.kappaMA * CA;
+    dxdt[1] = MOG * params.lambda1MH * MH / (1 + params.niMA * CA) + params.lambda2MH * MH - params.miMA * MA;
     
     //oligodendrocyte
-    dxdt[2] = params.rhoO * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
+    dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.rhoCP * TH - params.kappaCP * CP;
+    dxdt[3] = params.deltaCP * (params.citoP - CP) + params.betaCP * TH - params.miCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.rhoCA * TH  - params.kappaCA * CA;
+    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.betaCA * TH  - params.miCA * CA;
 
     //T helper lymphocyte
-    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.lambdaTH * MA - params.kappaTH * TR;
+    dxdt[5] = params.deltaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.betaTH * MA / (1 + params.kappaTH * TR);
     
     //T cytotoxic lymphocyte
-    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH - params.kappaTC * TR;
+    dxdt[6] = params.deltaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH / (1 + params.kappaTC * TR);
 
     //T regulatory lymphocyte
-    dxdt[7] = (1 - params.epsilon) * params.betaTR * (TH + TC) - params.kappaTR * TR;
+    dxdt[7] = (1 - params.epsilon) * params.betaTR * (TH + TC)/(1 + params.kappaTR * CA);
 }
 
 void writeFile(double *x, double t, ofstream &file) {

@@ -9,34 +9,39 @@
 
 struct parameters {
     double microglia; // average microglia density               
+    double microgliaAtivada; // average activated microglia density               
     double oligod;    // average oligodendrocyte density              
-    double citoP;
-    double citoA;
-
+    double citoP;     // average pro-inflamatory cytokine concentration
+    double citoA;     // average pro-inflamatory cytokine concentration
     double tHelper;       // basal density of Helper T cells
     double tCytotoxic;    // basal density of Cytotoxic T cells
     
-    double alphaMH;     // production rate of basal microglia
-    double alphaTH; // Helper T cells homeostasis rate
-    double alphaTC; // Cytotoxic T cells homeostasis rate
-
+    double betaCP;  // Helper T cells proliferation rate
+    double betaCA;  // Helper T cells proliferation rate
     double betaTH;  // Helper T cells proliferation rate
     double betaTC;  // Cytotoxic T cells proliferation rate
-    double betaTR;
+    double betaTR;  // Regulatory T cells proliferation rate
 
-    double kappaCP;     // pro-inflamatory cytokine decay rate                       
-    double kappaCA;     // anti-inflamatory cytokine decay rate   
-    double kappaMA;        // microglia decay rate                 
+    double niMA;
+
+    double deltaMH;
+    double deltaCP;
+    double deltaCA;
+    double deltaTH;
+    double deltaTC;
+
     double kappaTH; // Helper T cells decay rate
     double kappaTC; // Cytotoxic T cells decay rate
     double kappaTR; // Regulatory T cells decay rate
 
-    double rhoO;       // production rate of oligodendrocyte
-    double rhoCA;   // Helper T cells anti-inflamatory cytokine production rate
-    double rhoCP;   // Cytotoxic T cells pró-inflamatory cytokine production rate
+    double miMA;
+    double miCP;
+    double miCA;
 
-    double lambdaMA;    // production rate of microglia    
-    double lambdaTH; // Helper T cells activation rate
+    double rho;       // production rate of oligodendrocyte
+
+    double lambda1MH; // 1st activation rate of microglia    
+    double lambda2MH; // 2nd activation rate of microglia     
 
     double gammaTC; // Cytotoxic T cells oligodendrocyte damage rate
     double gammaMA; // activated microglia oligodendrocyte damage rate
