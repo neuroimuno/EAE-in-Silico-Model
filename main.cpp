@@ -53,7 +53,7 @@ int main() {
 
     // INITIAL CONDITIONS
              //     x[6]       = {MB[0], MA[0], O[0], CP[0], CA[0], TH[0], TC[0], TR[0], MT[0]}
-    double x[NUM_VAR] = {params.microglia, 0.0, 400.0, params.citoP, params.citoA, 0.0, 0.0, 0.0, params.microglia};
+    double x[NUM_VAR] = {params.microglia, params.microgliaAtivada, 400.0, params.citoP, params.citoA, 0.0, 0.0, 0.0, params.microglia+params.microgliaAtivada};
 
     string fileName = "dadosModelo.csv"; // OUTPUT FILE NAME
 
