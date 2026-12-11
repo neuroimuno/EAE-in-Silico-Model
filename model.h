@@ -9,31 +9,31 @@
 #include <cmath>
 
 struct parameters {
-    double microglia; // average microglia density              
-    double microgliaAtivada; // average activated microglia density
-    double oligod;    // average oligodendrocyte density              
-    double citoP;
-    double citoA;
+    double microglia;          // average microglia density              
+    double microgliaAtivada;   // average activated microglia density
+    double oligod;             // average oligodendrocyte density              
+    double citoP;              // average pro-inflamatory cytokine concentration  
+    double citoA;              // average anti-inflamatory cytokine concentration  
 
-    double deltaMH;   // production rate of basal microglia
-    double lambda1MH; // production rate of microglia    
-    double lambda2MH; // production rate of microglia    
-    double niMA;      // microglia decay rate                 
-    double miMA;      // anti-inflamatory cytokine production rate
+    double deltaMH;            // homeostasis rate of homeostatic microglia
+    double lambda1MH;          // 1st activation rate of homeostatic microglia    
+    double lambda2MH;          // 2nd activation rate of homeostatic microglia    
+    double niMA;               // anti-inflamatory cytokine inhibition rate of microglia activation
+    double miMA;               // microglia decay rate                 
 
-    double p;         // production rate of oligodendrocyte
-    double gamma;     // pro-inflamatory cytokine-induced oligodendrocyte damage
-    
-    double deltaCP;   // production rate of pro-inflamatory cytokines
-    double betaCP;    // cytokine production rate per microglia       
-    double kappaCP;     // pro-inflamatory cytokine decay rate                       
+    double p;                  // production rate of oligodendrocyte
+    double gamma;              // pro-inflamatory cytokine-induced oligodendrocyte damage
 
-    double deltaCA;   // production rate of anti-inflamatory cytokines
-    double betaCA;    // anti-inflamatory cytokine production rate
-    double kappaCA;   // anti-inflamatory cytokine decay rate   
+    double deltaCP;            // homeostasis rate of pro-inflamatory cytokines
+    double betaCP;             // pro-inflamatory cytokine production rate per microglia       
+    double kappaCP;            // pro-inflamatory cytokine decay rate                       
 
-    double MOG;       // microglia activation threshold
-    double epsilon;   // treatment efficacy
+    double deltaCA;            // homeostasis rate of anti-inflamatory cytokines
+    double betaCA;             // anti-inflamatory cytokine production rate
+    double kappaCA;            // anti-inflamatory cytokine decay rate   
+
+    double MOG;                // microglia activation threshold
+    double epsilon;            // treatment efficacy
 };
 
 extern parameters params;

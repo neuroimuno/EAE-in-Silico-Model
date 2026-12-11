@@ -4,31 +4,31 @@ using namespace std;
 
 // This function initializes the parameters for the second 21 days model.
 void ParametersInitializer21DaysModel() {
-    params.microglia = 350.0; // cells/mm²            // average microglia density                     
+    params.microglia = 350.0;       // cells/mm²            // average microglia density                     
     params.microgliaAtivada = 20.0; // cells/mm²            // average activated microglia density                     
-    params.oligod = 400.0;    // cells/mm²            // average oligodendrocyte density                             
-    params.citoP = 198.0;    // cells/mm²            // average pro-inflamatory cytokine concentration
-    params.citoA = 392.0;    // cells/mm²            // average anti-inflamatory cytokine concentration              
+    params.oligod = 400.0;          // cells/mm²            // average oligodendrocyte density                             
+    params.citoP = 198.0;           // pg/ml                // average pro-inflamatory cytokine concentration
+    params.citoA = 392.0;           // pg/ml                // average anti-inflamatory cytokine concentration              
     
-    params.deltaMH = 2.4e-1;  // dia^-1               // production rate of microglia
-    params.lambda1MH = 7.0e-1;   // cells/mm²*dia        // activation rate of microglia by basal microglia
-    params.niMA = 4.0e-3;       // cells/mm²*dia        // microglia decay rate 
-    params.lambda2MH = 2.0e-2;   // cells/mm²*dia        // activation rate of microglia by basal microglia
-    params.miMA = 2.0e-1;     // dia^-1               // anti-inflamatory cytokine production rate 
+    params.deltaMH = 2.4e-1;     // dia^-1               // homeostasis rate of homeostatic microglia
+    params.lambda1MH = 7.0e-1;   // cells/mm²*dia        // 1st activation rate of microglia of homeostatic microglia
+    params.niMA = 4.0e-3;        // cells/mm²*dia        // microglia decay rate 
+    params.lambda2MH = 2.0e-2;   // cells/mm²*dia        // 2nd activation rate of microglia of homeostatic microglia
+    params.miMA = 2.0e-1;        // dia^-1               // anti-inflamatory cytokine production rate 
 
-    params.p = 1.0e-1;        // dia^-1               // production rate of oligodendrocyte
-    params.gamma = 4.0e-2;    // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine -induced oligodendrocyte damage 
+    params.p = 1.0e-1;           // dia^-1               // homeostasis rate of oligodendrocyte
+    params.gamma = 4.0e-2;       // cells*ml/mm²*pg*dia  // pro-inflamatory cytokine-induced oligodendrocyte damage 
     
-    params.deltaCP = 2.0e-2;  // dia^-1               // production rate of pro-inflamatory cytokines
-    params.betaCP = 8.0e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
-    params.kappaCP = 1.0e-1;    // dia^-1               // pro-inflamatory cytokine decay rate                                  
+    params.deltaCP = 2.0e-2;     // dia^-1               // homeostasis rate of pro-inflamatory cytokines
+    params.betaCP = 8.0e-1;      // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
+    params.kappaCP = 1.0e-1;     // dia^-1               // pro-inflamatory cytokine decay rate                                  
     
-    params.deltaCA = 1.0e-2;  // dia^-1               // production rate of pro-inflamatory cytokines
-    params.betaCA = 8.4e-1;     // pg*mm²/ml*cells*dia  // pro-inflamatory cytokine production rate per microglia               
-    params.kappaCA = 4.0e-1;    // dia^-1               // anti-inflamatory cytokine decay rate 
+    params.deltaCA = 1.0e-2;     // dia^-1               // homeostasis rate of pro-inflamatory cytokines
+    params.betaCA = 8.4e-1;      // pg*mm²/ml*cells*dia  // anti-inflamatory cytokine production rate               
+    params.kappaCA = 4.0e-1;     // dia^-1               // anti-inflamatory cytokine decay rate 
 
-    params.MOG = 1;       // microglia activation threshold
-    params.epsilon = 0.90;     // treatment efficacy
+    params.MOG = 1;              // microglia activation threshold
+    params.epsilon = 0.90;       // treatment efficacy
 }
 
 int main() { 
