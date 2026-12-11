@@ -50,19 +50,19 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
     //basal microglia
-    dxdt[0] = params.deltaMH * (params.microglia - MH) - MOG * (1 - params.epsilon) * params.lambda * MH / (1 + params.ni * CA) - params.betaMA * MH;
+    dxdt[0] = params.deltaMH * (params.microglia - MH) - MOG * (1 - params.epsilon) * params.lambda1MH * MH / (1 + params.niMA * CA) - params.lambda2MH * MH;
     
     //activated microglia
-    dxdt[1] = MOG * (1 - params.epsilon) * params.lambda * MH / (1 + params.ni * CA) + params.betaMA * MH - params.miMA * MA;
+    dxdt[1] = MOG * (1 - params.epsilon) * params.lambda1MH * MH / (1 + params.niMA * CA) + params.lambda2MH * MH - params.miMA * MA;
     
     //oligodendrocyte
     dxdt[2] = params.p * O * (1 - O/params.oligod) - params.gamma * MA; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.deltaCP * (params.citoP - CP) + params.betaCP * MA / (1 + params.alpha * CA);
+    dxdt[3] = params.deltaCP * (params.citoP - CP) + params.betaCP * MA - params.kappaCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.betaCA * CP - params.kappa * CA;
+    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.betaCA * CP - params.kappaCA * CA;
 }
 
 void writeFile(double *x, double t, ofstream &file) {
