@@ -43,7 +43,7 @@ void eulerMethod(double *x, double dt) {
 }
 
 void calculateDerivatives(double *current_x, double *dxdt) {
-    double MB = current_x[0];  // MB = basal density of microglias (cells/mm²)
+    double MH = current_x[0];  // MH = basal density of microglias (cells/mm²)
     double MA = current_x[1];  // MA = density of activated microglias (cells/mm²)
     double O  = current_x[2];  // O  = density of oligodendrocytes (cells/mm²)
     double CP = current_x[3];  // CP = concentration of pro-inflamatory cytokines (pg/ml)
@@ -54,32 +54,29 @@ void calculateDerivatives(double *current_x, double *dxdt) {
 
     bool MOG = params.MOG; // MOG = microglia activation threshold (true or false)
 
-    //basal microglia
-    dxdt[0] = params.delta * (params.microglia - MB) - MOG * params.lambdaMA * MB;
-    
+    //homeostatic microglia
+    dxdt[0] = params.deltaMH * (params.microglia - MH) - MOG * params.lambda1MH * MH / (1 + params.niMA * CA) - params.lambda2MH * MH;
+
     //activated microglia
-    dxdt[1] = MOG * (params.lambdaMA * MB - params.kappaMA * CA);
+    dxdt[1] = MOG * params.lambda1MH * MH / (1 + params.niMA * CA) + params.lambda2MH * MH - params.miMA * MA;
     
     //oligodendrocyte
-    dxdt[2] = params.rhoO * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
+    dxdt[2] = params.rho * O * (1 - O/params.oligod) - params.gammaMA * MA - params.gammaTC * TC; 
 
     //pro-inflamatory cytokines
-    dxdt[3] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCP * CP;
+    dxdt[3] = params.deltaCP * (params.citoP - CP) + params.betaCP * TH - params.miCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.rhoCA * TH * (1 - TH/params.tHelper) - params.kappaCA * CA;
+    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.betaCA * TH  - params.miCA * CA;
 
     //T helper lymphocyte
-    dxdt[5] = params.alphaTH * TH * (1 - TH/params.tHelper) + params.lambdaTH * MA - params.kappaTH * TR;
+    dxdt[5] = params.deltaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.betaTH * MA / (1 + params.kappaTH * TR);
     
     //T cytotoxic lymphocyte
-    dxdt[6] = params.alphaTC * TC * (1 - TC/params.tCytotoxic) + params.betaTC * TH - params.kappaTC * TR;
+    dxdt[6] = params.deltaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH / (1 + params.kappaTC * TR);
 
     //T regulatory lymphocyte
-    dxdt[7] = params.betaTR * (TC + TH) - params.kappaTR * TR;
-
-    
-
+    dxdt[7] = (1 - params.epsilon) * params.betaTR * (TH + TC)/(1 + params.kappaTR * CA);
 }
 
 void writeFile(double *x, double t, ofstream &file) {

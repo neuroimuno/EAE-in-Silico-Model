@@ -8,44 +8,46 @@
 #include <cmath>
 
 struct parameters {
-    double microglia; // average microglia density               
-    double oligod;    // average oligodendrocyte density              
-    double tHelper;       // basal density of Helper T cells
-    double tCytotoxic;    // basal density of Cytotoxic T cells
-    double citoP;
-    double citoA;
-
-    double delta;     // production rate of basal microglia    
+    double microglia;         // average microglia density                     
+    double microgliaAtivada;  // average activated microglia density           
+    double oligod;            // average oligodendrocyte density               
+    double citoP;             // average pro-inflamatory cytokine concentration
+    double citoA;             // average pro-inflamatory cytokine concentration
+    double tHelper;           // basal density of Helper T cells               
+    double tCytotoxic;        // basal density of Cytotoxic T cells            
     
-    double kappaCP; // anti-inflamatory cytokine decay rate   
-    double kappaCA; // pro-inflamatory cytokine decay rate                       
-    double alphaTH; // Helper T cells homeostasis rate
-    double alphaTC; // Cytotoxic T cells homeostasis rate
-
+    double betaCP;  // pro-inflamatory cytokines production rate
+    double betaCA;  // anti-inflamatory cytokines production rate
     double betaTH;  // Helper T cells proliferation rate
     double betaTC;  // Cytotoxic T cells proliferation rate
-    double betaTR;
+    double betaTR;  // Regulatory T cells proliferation rate
 
-    double kappaMA; // microglia decay rate                 
-    double kappaTH; // Helper T cells decay rate
-    double kappaTC; // Cytotoxic T cells decay rate
-    double kappaTR; // Regulatory T cells decay rate
+    double niMA;    // anti-inflamatory cytokine inhibition rate of activated microglia
 
-    double rhoO;       // production rate of oligodendrocyte
-    double rhoCA;   // Helper T cells anti-inflamatory cytokine production rate
-    double rhoCP;   // Cytotoxic T cells pró-inflamatory cytokine production rate
+    double deltaMH; // homeostasis rate of homeostatic microglia
+    double deltaCP; // homeostasis rate of pro-inflamatory cytokines
+    double deltaCA; // homeostasis rate of anti-inflamatory cytokines
+    double deltaTH; // homeostasis rate of Helper T cells
+    double deltaTC; // homeostasis rate of Cytotoxic T cells
 
-    double gammaMA;     // pro-inflamatory cytokine-induced oligodendrocyte damage
-    double gammaTC; // Cytotoxic T cells oligodendrocyte damage rate
+    double kappaTH; // Regulatory T cells inhibition rate of Helper T cells 
+    double kappaTC; // Regulatory T cells inhibition rate of Cytotoxic T cells
+    double kappaTR; // anti-inflamatory cytokine inhibition rate of Cytotoxic T cells
 
-    double lambdaMA;    // production rate of microglia    
-    double lambdaTH; // Helper T cells activation rate
+    double miMA;    // activated microglia decay rate
+    double miCP;    // pro-inflamatory cytokines decay rate
+    double miCA;    // anti-inflamatory cytokines decay rate
+
+    double rho;     // production rate of oligodendrocyte
+
+    double lambda1MH; // 1st activation rate of microglia    
+    double lambda2MH; // 2nd activation rate of microglia     
+
+    double gammaTC;   // Cytotoxic T cells oligodendrocyte damage rate
+    double gammaMA;   // activated microglia oligodendrocyte damage rate
 
     double MOG;       // microglia activation threshold
     double epsilon;   // treatment efficacy
-
-
-
 
 };
 

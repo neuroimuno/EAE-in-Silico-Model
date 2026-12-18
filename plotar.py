@@ -93,6 +93,8 @@ def printPicos():
 
 # Função para plotar os marcadores de 21 dias
 def plotMarkers(ax):
+    ax[1].plot(21, 3648, marker = '*', color = 'black', markersize = 16, label = 'Experimental Data')
+    ax[1].plot(14, 2194, marker = '*', color = 'steelblue', markersize = 16, label = 'Experimental Data')
     ax[2].plot(21, 790, marker = '*', color = 'orange', markersize = 16, label = 'Experimental Data')
     ax[2].plot(21, 1730, marker = '*', color = 'blue', markersize = 16, label = 'Experimental Data')
 
@@ -130,11 +132,9 @@ def plotModel(arquivo):
     ax[0].set_xlabel('Time (days)', fontsize = 13)
     ax[0].set_ylabel('Density (cells/mm²)', fontsize = 13)
     ax[0].grid(True) 
-    ax[0].legend(fontsize = 10, loc = 'upper right') 
+    ax[0].legend(fontsize = 10) 
     ax[0].tick_params(labelsize = 12)
     # ax[0].set_ylim(-20, 450)
-
-
 
     # Plota os linfócitos T Helper
     ax[1].plot(df_local['Tempo'], df_local['T Helper'], label='T Helper', linewidth=3, color = 'steelblue')
@@ -150,13 +150,10 @@ def plotModel(arquivo):
     ax[1].set_xlabel('Time (days)', fontsize = 13)
     ax[1].set_ylabel('Density (cells/mm²)', fontsize = 13)
     ax[1].grid(True) 
-    ax[1].legend(fontsize = 10, loc = 'upper right') 
+    ax[1].legend(fontsize = 10) 
     ax[1].tick_params(labelsize = 12)
     # ax[1].set_ylim(-100, 2000)
     plt.tight_layout()
-    plt.savefig('modelo.jpg')
-
-
 
     # Plota as Citocinas Pró-Inflamatórias
     ax[2].plot(df_local['Tempo'], df_local['Citocinas Pró-Inflamatórias'], label='Pro-inflammatory Cytokine', linewidth=3, color = 'tab:orange')
@@ -171,7 +168,7 @@ def plotModel(arquivo):
     ax[2].set_xlabel('Time (days)', fontsize = 13)
     ax[2].set_ylabel('Concentration (pg/ml)', fontsize = 13)
     ax[2].grid(True) 
-    ax[2].legend(fontsize = 10, loc = 'upper right') 
+    ax[2].legend(fontsize = 10) 
     ax[2].tick_params(labelsize = 12)
     # ax[2].set_ylim(-100, 2000)
     plt.tight_layout()
