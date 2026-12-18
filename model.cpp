@@ -67,16 +67,16 @@ void calculateDerivatives(double *current_x, double *dxdt) {
     dxdt[3] = params.deltaCP * (params.citoP - CP) + params.betaCP * TH - params.miCP * CP;
     
     //anti-inflamatory cytokines
-    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.betaCA * TH  - params.miCA * CA;
+    dxdt[4] = params.deltaCA * (params.citoA - CA) + params.beta1CA * TH + params.beta2CA * TR - params.miCA * CA;
 
     //T helper lymphocyte
-    dxdt[5] = params.deltaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.betaTH * MA / (1 + params.kappaTH * TR);
+    dxdt[5] = params.deltaTH * TH * (1 - TH/params.tHelper) + (1 - params.epsilon) * params.betaTH * MA / (1 + params.kappaTH * TR) - params.alphaTH * TH;
     
     //T cytotoxic lymphocyte
-    dxdt[6] = params.deltaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH / (1 + params.kappaTC * TR);
+    dxdt[6] = params.deltaTC * TC * (1 - TC/params.tCytotoxic) + (1 - params.epsilon) * params.betaTC * TH / (1 + params.kappaTC * TR) - params.alphaTC * TC;
 
     //T regulatory lymphocyte
-    dxdt[7] = (1 - params.epsilon) * params.betaTR * (TH + TC)/(1 + params.kappaTR * CA);
+    dxdt[7] = (1 - params.epsilon) * (params.beta1TR * (TH + TC) + params.beta2TR * CP) - params.alphaTR * TR;
 }
 
 void writeFile(double *x, double t, ofstream &file) {

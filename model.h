@@ -17,10 +17,16 @@ struct parameters {
     double tCytotoxic;        // basal density of Cytotoxic T cells            
     
     double betaCP;  // pro-inflamatory cytokines production rate
-    double betaCA;  // anti-inflamatory cytokines production rate
+    double beta1CA;  // anti-inflamatory cytokines production rate per Helper T cells
+    double beta2CA;  // anti-inflamatory cytokines production rate per Regulatory T cells
     double betaTH;  // Helper T cells proliferation rate
     double betaTC;  // Cytotoxic T cells proliferation rate
-    double betaTR;  // Regulatory T cells proliferation rate
+    double beta1TR;  // Regulatory T cells proliferation rate due to T cells increment
+    double beta2TR;  // Regulatory T cells proliferation rate due to pro-inflamatory cytokine increment
+
+    double alphaTH; // Helper T cells apoptosis rate
+    double alphaTC; // Cytotoxic T cells apoptosis rate
+    double alphaTR; // Regulatory T cells apoptosis rate
 
     double niMA;    // anti-inflamatory cytokine inhibition rate of activated microglia
 

@@ -9,7 +9,7 @@ plt.rcParams.update({
     'font.serif': ['Times New Roman'],
 })
 
-# Função para plotar os picos de cada função
+# Função para imprimir os picos de cada função
 def printPicos():
     colunas = ['Tempo', 'Micróglia Basal', 'Células Iba-1+', 'Oligodendrócitos', 'Citocinas Pró-Inflamatórias', 'Citocinas Anti-Inflamatórias', 'T Helper', 'T Cytotoxic', 'T Regulatory', 'Micróglias Totais']
     
@@ -91,10 +91,12 @@ def printPicos():
     tempoPico = tempo[indicePico]
     print(f"T Regulatory: {valorPico} cells/mm² - Tempo: {tempoPico} dias")
 
-# Função para plotar os marcadores de 21 dias
+# Função para plotar os pontos experimentais de 21 dias
 def plotMarkers(ax):
-    ax[1].plot(21, 3648, marker = '*', color = 'black', markersize = 16, label = 'Experimental Data')
-    ax[1].plot(14, 2194, marker = '*', color = 'steelblue', markersize = 16, label = 'Experimental Data')
+    ax[1].plot(13, 15, marker = '*', color = 'black', markersize = 16, label = 'Experimental Data')
+    ax[1].plot(21, 94, marker = '*', color = 'black', markersize = 16, label = 'Experimental Data')
+    ax[1].plot(13, 734, marker = '*', color = 'steelblue', markersize = 16, label = 'Experimental Data')
+    ax[1].plot(21, 532, marker = '*', color = 'steelblue', markersize = 16, label = 'Experimental Data')
     ax[2].plot(21, 790, marker = '*', color = 'orange', markersize = 16, label = 'Experimental Data')
     ax[2].plot(21, 1730, marker = '*', color = 'blue', markersize = 16, label = 'Experimental Data')
 
